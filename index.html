@@ -38,7 +38,7 @@ input:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:-1px;bord
 .sbox input{padding-left:38px;font-size:15px;box-shadow:var(--sh)}
 .sbox:before{content:"⌕";position:absolute;left:13px;top:6px;font-size:20px;color:var(--mut)}
 /* products table */
-.tw{flex:1;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px 12px 0 0;box-shadow:var(--sh)}
+.tw{flex:1;overflow:auto;padding-bottom:80px;background:var(--card);border:1px solid var(--line);border-radius:12px 12px 0 0;box-shadow:var(--sh)}
 table{width:100%;border-collapse:separate;border-spacing:0}
 th{position:sticky;top:0;z-index:2;background:#f9fafb;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
 th.r,td.r{text-align:right}
@@ -53,7 +53,7 @@ td.r{font-variant-numeric:tabular-nums}
 .sub::-webkit-scrollbar{display:none}
 .sub button{white-space:nowrap;border-radius:999px;padding:7px 14px;font-size:13px}
 .sub button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.panel{flex:1;overflow:auto;padding-bottom:24px}
+.panel{flex:1;overflow:auto;padding-bottom:90px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh);padding:16px}
 .box h3{margin:0 0 4px;font-size:16px}
 .hint{color:var(--mut);margin:6px 0 12px}
@@ -80,6 +80,9 @@ form.f h2{margin:0 0 6px;font-size:18px}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 textarea{min-height:56px;resize:vertical}
 .btns{display:flex;gap:8px;margin-top:20px}.btns .sp{flex:1}
+#fab{position:fixed;right:18px;bottom:calc(22px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;padding:0;background:var(--acc);border:none;color:#fff;font-size:34px;line-height:1;box-shadow:0 8px 22px #0f766e66,0 2px 6px #0003;z-index:20;display:grid;place-items:center}
+#fab:hover{background:#0b5f58}#fab:active{transform:scale(.94)}
+.panel,.tw{scroll-padding-bottom:90px}
 #toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:9px;opacity:0;transition:.25s;pointer-events:none;box-shadow:0 8px 24px #0004;z-index:50}
 #toast.on{opacity:1}
 /* phone */
@@ -163,6 +166,7 @@ textarea{min-height:56px;resize:vertical}
   <label class="l">Notes (sheet ke side columns)</label><textarea id="fn"></textarea>
   <div class="btns"><button type="button" class="del" id="fd">Delete</button><span class="sp"></span><button type="button" id="fc">Cancel</button><button class="pri" id="fv">Save</button></div>
 </form></dialog>
+<button id="fab" title="Naya product add karo" aria-label="Naya product add karo">+</button>
 <div id="toast"></div>
 
 <script>
@@ -294,6 +298,7 @@ function openEdit(id) {
 $('elist').onclick = e => { const b = e.target.closest('.it'); if (b) openEdit(+b.dataset.id); };
 $('rv').onclick = e => { const r = e.target.closest('.rrow'); if (r) openEdit(+r.dataset.id); };
 $('addbtn').onclick = () => openEdit(null);
+$('fab').onclick = () => openEdit(null);
 $('fc').onclick = () => $('dlg').close();
 $('f').onsubmit = async e => {
   const d = { product: $('fp').value.trim(), purchase: $('fpu').value.trim(), old: $('fo').value.trim(), sale: $('fs').value.trim(), gst: $('fg').value.trim(), remark: $('fr').value.trim(), notes: $('fn').value.trim() };
