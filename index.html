@@ -1,237 +1,173 @@
 <!doctype html>
-<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f3d3e">
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f3d3e">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Rate Sale"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Rate Sale</title>
+<meta name="apple-mobile-web-app-title" content="Rate Sale"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Rate Sale</title>
 <style>
-:root{--bg:#f3f4f6;--card:#fff;--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--line2:#f1f2f4;--brand:#0f3d3e;--brand2:#165a5b;--acc:#0f766e;--accbg:#d9f2ee;--bad:#b42318;--badbg:#fde8e6;--warn:#9a6700;--warnbg:#fff1c7;--sh:0 1px 2px #0000000d,0 1px 3px #0000000a}
+:root{--bg:#f3f4f6;--card:#fff;--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--line2:#f1f2f4;--brand:#0f3d3e;--acc:#0f766e;--accbg:#d9f2ee;--bad:#b42318;--sh:0 1px 2px #0000000d,0 1px 3px #0000000a}
 *{box-sizing:border-box}
 html,body{height:100%}
-body{margin:0;font:13.5px/1.45 "Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);display:flex;flex-direction:column}
-button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 13px;cursor:pointer;color:var(--ink);transition:.12s}
+body{margin:0;font:14px/1.45 "Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;height:100vh;height:100dvh}
+[hidden]{display:none!important}
+button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;cursor:pointer;color:var(--ink);transition:.12s}
 button:hover{background:#f3f4f6}
 button.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}button.pri:hover{background:#0b5f58}
 button.del{color:var(--bad)}
-input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:#fff;color:var(--ink)}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:-1px;border-color:transparent}
-/* top bar */
-.top{background:var(--brand);color:#fff;display:flex;align-items:center;gap:14px;padding:10px 20px}
-.logo{display:flex;align-items:center;gap:10px;min-width:170px}
-.logo i{width:32px;height:32px;border-radius:8px;background:#fff2;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:15px}
-.logo b{font-size:16px;display:block;line-height:1.1}.logo small{opacity:.7;font-size:11px}
-.sbox{flex:1;max-width:520px;position:relative}
-.sbox input{width:100%;padding:9px 12px 9px 34px;border:none;background:#ffffff1f;color:#fff}
-.sbox input::placeholder{color:#ffffffa8}.sbox input:focus{background:#fff;color:var(--ink);outline:none}
-.sbox input:focus::placeholder{color:var(--mut)}
-.sbox:before{content:"⌕";position:absolute;left:11px;top:5px;font-size:18px;opacity:.8}
+input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:#fff;color:var(--ink);width:100%}
+input:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:-1px;border-color:transparent}
+/* header */
+.top{background:var(--brand);color:#fff;display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px}
+.logo i{width:32px;height:32px;border-radius:9px;background:#ffffff22;display:grid;place-items:center;font-style:normal;font-size:16px}
 .top .sp{flex:1}
-.top button{background:#ffffff1a;border-color:#ffffff30;color:#fff}.top button:hover{background:#ffffff30}
-.top button.pri{background:#fff;color:var(--brand);border-color:#fff}.top button.pri:hover{background:#e8f4f2}
-.pill{font-size:12px;border-radius:999px;padding:4px 11px;background:#ffffff1a;white-space:nowrap}
+.pill{font-size:12px;border-radius:999px;padding:4px 11px;background:#ffffff1f;white-space:nowrap}
 .pill.ok{background:#22c55e30;color:#b9f6ca}.pill.bad{background:#ef444440;color:#ffd0cc}
-/* layout */
-.wrap{flex:1;display:flex;min-height:0}
-aside{width:262px;flex:none;background:var(--card);border-right:1px solid var(--line);overflow:auto;padding:16px 16px 24px}
-aside h3{margin:0 0 8px;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
-.fhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.fhead b{font-size:15px}
-.fhead button{padding:3px 9px;font-size:12px}
-.badge{background:var(--acc);color:#fff;border-radius:999px;font-size:11px;padding:1px 7px;margin-left:6px;font-weight:600}
-.sec{padding:14px 0;border-top:1px solid var(--line2)}.sec:first-of-type{border-top:none;padding-top:0}
-.qf{display:flex;flex-direction:column;gap:2px}
-.qf button{display:flex;justify-content:space-between;border:none;background:none;text-align:left;padding:6px 9px;border-radius:7px;color:#374151}
-.qf button:hover{background:#f3f4f6}.qf button.on{background:var(--accbg);color:#0b4f49;font-weight:600}
-.qf em{font-style:normal;color:var(--mut);font-size:12px}.qf button.on em{color:#0b4f49}
-.rg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
-.rg label{font-size:11.5px;color:var(--mut);display:block}
-.rg input{width:100%;margin-top:2px;padding:6px 8px}
-.rl{font-size:12.5px;font-weight:600;margin:0 0 5px}
-.ck{display:flex;align-items:center;gap:8px;padding:4px 2px;cursor:pointer}
-.ck input{width:15px;height:15px;accent-color:var(--acc);padding:0}
-/* content */
-.content{flex:1;min-width:0;display:flex;flex-direction:column;padding:16px 20px 0}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:var(--sh)}
-.card small{color:var(--mut);font-size:11.5px;display:block}
-.card b{font-size:22px;letter-spacing:-.01em}
-.card b.g{color:var(--acc)}.card b.r{color:var(--bad)}
-.bar{display:flex;align-items:center;gap:12px;margin-bottom:10px}
-.bar .cnt{color:var(--mut)}.bar .sp{flex:1}
-.bar label{color:var(--mut);font-size:12.5px}
-.bar select{padding:6px 28px 6px 10px}
-#dir{padding:6px 10px;min-width:34px}
-.tw{flex:1;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px 12px 0 0;box-shadow:var(--sh)}
-table{width:100%;border-collapse:separate;border-spacing:0}
-th{position:sticky;top:0;z-index:2;background:#f9fafb;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer;user-select:none;white-space:nowrap}
-th:hover{color:var(--ink)}th.on{color:var(--acc)}
-th.r,td.r{text-align:right}
-td{padding:9px 12px;border-bottom:1px solid var(--line2);vertical-align:top}
-tbody tr:nth-child(even) td{background:#fcfcfd}
-tbody tr:hover td{background:#f0f9f7;cursor:pointer}
-td.p{font-weight:600;min-width:220px}
-.sub{color:var(--mut);font-size:11.5px;font-weight:400;margin-top:1px}
-td.rm{color:#4b5563;max-width:320px}
-.m{display:inline-block;border-radius:6px;padding:1px 8px;font-weight:600;font-variant-numeric:tabular-nums}
-.m.g{background:var(--accbg);color:#0b4f49}.m.b{background:var(--badbg);color:var(--bad)}.m.w{background:var(--warnbg);color:var(--warn)}
-.na{color:#c4c8cf}
-td.r{font-variant-numeric:tabular-nums}
-.empty{padding:60px 20px;text-align:center;color:var(--mut)}
-/* dialogs */
-dialog{border:none;border-radius:16px;padding:0;width:540px;max-width:94vw;box-shadow:0 24px 70px #0005}
-dialog::backdrop{background:#0008}
-form{padding:22px}
-form h2{margin:0 0 6px;font-size:18px}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-label.l{display:block;font-size:12px;color:var(--mut);margin:11px 0 3px}
-form input,form textarea{width:100%}
-textarea{min-height:56px;resize:vertical}
-.calc{margin-top:14px;padding:10px 12px;background:var(--accbg);color:#0b4f49;border-radius:8px;font-weight:600}
-.btns{display:flex;gap:8px;margin-top:20px}.btns .sp{flex:1}
-#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:9px;opacity:0;transition:.25s;pointer-events:none;box-shadow:0 8px 24px #0004}
-#toast.on{opacity:1}
-[hidden]{display:none!important}
-.pv{display:contents}
-.tabs{display:flex;gap:4px;margin-bottom:12px;background:#e5e7eb;border-radius:10px;padding:3px;align-self:flex-start}
-.tabs button{border:none;background:none;border-radius:8px;padding:6px 16px;font-weight:600;color:#4b5563}
+/* tabs */
+.tabs{display:flex;gap:4px;background:#e5e7eb;border-radius:12px;padding:4px;margin:12px 16px 0;max-width:620px;align-self:center;width:calc(100% - 32px)}
+.tabs button{flex:1;border:none;background:none;border-radius:9px;padding:9px;font-weight:600;color:#4b5563}
 .tabs button.on{background:#fff;color:var(--ink);box-shadow:var(--sh)}
 .tabs em{font-style:normal;font-weight:500;color:var(--mut);margin-left:4px}
-.rv{flex:1;overflow:auto;padding-bottom:20px}
-.rhint{color:var(--mut);margin:0 0 12px}
+.view{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;max-width:980px;margin:0 auto;padding:12px 16px 0}
+/* search */
+.sbox{position:relative;margin-bottom:12px}
+.sbox input{padding-left:38px;font-size:15px;box-shadow:var(--sh)}
+.sbox:before{content:"⌕";position:absolute;left:13px;top:6px;font-size:20px;color:var(--mut)}
+/* products table */
+.tw{flex:1;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px 12px 0 0;box-shadow:var(--sh)}
+table{width:100%;border-collapse:separate;border-spacing:0}
+th{position:sticky;top:0;z-index:2;background:#f9fafb;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+th.r,td.r{text-align:right}
+td{padding:10px 12px;border-bottom:1px solid var(--line2);vertical-align:top}
+tbody tr:nth-child(even) td{background:#fcfcfd}
+td.p{font-weight:600;min-width:240px}
+td.r{font-variant-numeric:tabular-nums}
+.na{color:#c4c8cf}
+.empty{padding:50px 20px;text-align:center;color:var(--mut)}
+/* manage */
+.sub{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+.sub::-webkit-scrollbar{display:none}
+.sub button{white-space:nowrap;border-radius:999px;padding:7px 14px;font-size:13px}
+.sub button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.panel{flex:1;overflow:auto;padding-bottom:24px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh);padding:16px}
+.box h3{margin:0 0 4px;font-size:16px}
+.hint{color:var(--mut);margin:6px 0 12px}
+.it{display:block;width:100%;text-align:left;border-radius:12px;margin-bottom:8px;padding:11px 14px;box-shadow:var(--sh)}
+.it .in{display:block;font-weight:600}
+.it .iv{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
+.it .iv b{color:var(--ink)}
+.row2{display:flex;gap:8px;flex-wrap:wrap}
+.row2 button{flex:1;min-width:140px}
+label.l{display:block;font-size:12px;color:var(--mut);margin:11px 0 3px}
 .grp{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh);margin-bottom:12px;overflow:hidden}
 .gh{display:flex;justify-content:space-between;padding:8px 14px;background:#f9fafb;border-bottom:1px solid var(--line);font-size:12px;color:var(--mut);font-weight:600;letter-spacing:.03em}
-.rrow{display:grid;grid-template-columns:230px 1fr;gap:14px;padding:8px 14px;border-bottom:1px solid var(--line2);cursor:pointer}
+.rrow{display:grid;grid-template-columns:230px 1fr;gap:14px;padding:9px 14px;border-bottom:1px solid var(--line2);cursor:pointer}
 .rrow:last-child{border-bottom:none}.rrow:hover{background:#f0f9f7}
 .rrow .rp{color:var(--mut);font-size:12px;padding-top:2px}
 .rrow .rt{font-weight:600}
 .chipx{display:inline-block;background:#f3f4f6;border:1px solid var(--line);border-radius:6px;padding:1px 8px;margin:3px 5px 0 0;font-size:12.5px}
-.rk{margin-left:6px;font-size:12px;opacity:.6}
-body.rview aside{display:none}
-
-#fbtn,.mobonly,#bd{display:none}
-@media (max-width:860px){
-  html,body{height:100dvh}
-  body{font-size:14px}
-  .top{flex-wrap:wrap;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px}
-  .logo{min-width:0}.logo small{display:none}.top .sp{display:none}
-  .sbox{order:9;flex:1 1 100%;max-width:none}
-  .top button{padding:6px 10px;font-size:12.5px}
-  #ss{order:8}
-  .top>.pill{margin-left:auto}
-  aside{position:fixed;z-index:30;top:0;bottom:0;left:0;width:86vw;max-width:340px;transform:translateX(-102%);transition:transform .22s;padding-top:calc(16px + env(safe-area-inset-top));box-shadow:0 0 40px #0006}
-  body.fopen aside{transform:none}
-  body.rview aside{display:block}
-  #bd{position:fixed;inset:0;background:#0006;z-index:25}
-  body.fopen #bd{display:block}
-  #fbtn{display:inline-flex;align-items:center;font-weight:600;padding:6px 10px}
-  #fbtn .badge{margin-left:6px}
-  .mobonly{display:inline-block}
-  .content{padding:10px 10px 0}
-  .cards{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
-  .card{padding:9px 11px}.card b{font-size:18px}
-  .bar{flex-wrap:wrap;gap:8px}
-  .bar .sp{display:none}.bar .cnt{flex:1 1 100%;order:9}
-  .bar label{display:none}.bar select{flex:1;min-width:0}
-  .tw{border-radius:10px 10px 0 0}
+.msg{margin-top:12px;padding:10px 12px;background:var(--accbg);color:#0b4f49;border-radius:10px;font-weight:500}
+/* dialog */
+dialog{border:none;border-radius:16px;padding:0;width:540px;max-width:94vw;box-shadow:0 24px 70px #0005}
+dialog::backdrop{background:#0008}
+form.f{padding:22px}
+form.f h2{margin:0 0 6px;font-size:18px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+textarea{min-height:56px;resize:vertical}
+.btns{display:flex;gap:8px;margin-top:20px}.btns .sp{flex:1}
+#toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:9px;opacity:0;transition:.25s;pointer-events:none;box-shadow:0 8px 24px #0004;z-index:50}
+#toast.on{opacity:1}
+/* phone */
+@media (max-width:760px){
+  body{font-size:14.5px}
+  .view{padding:10px 12px 0}
+  .tabs{margin:10px 12px 0;width:calc(100% - 24px)}
+  .top{padding-left:12px;padding-right:12px}
   table,thead,tbody,tr,td{display:block}
   thead{display:none}
-  tbody tr{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 10px;padding:10px 12px;border-bottom:1px solid var(--line)}
+  tbody tr{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 10px;padding:11px 13px;border-bottom:1px solid var(--line)}
   tbody tr:nth-child(even) td{background:none}
   td{padding:0;border:none}
-  td.p{grid-column:1/-1;min-width:0;font-size:14.5px}
+  td.p{grid-column:1/-1;min-width:0;font-size:15px}
   td[data-l]::before{content:attr(data-l);display:block;font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);font-weight:500}
   td.r{text-align:left}
-  td.r .na{font-size:13px}
-  .tabs{align-self:stretch}.tabs button{flex:1}
+  td.ng{display:none}
   .rrow{grid-template-columns:1fr;gap:3px}
-  .gh{padding:8px 12px}
   dialog{width:calc(100vw - 20px)}
-  dialog form{padding:16px}
-  .g2{grid-template-columns:1fr 1fr}
+  form.f{padding:16px}
   input,select,textarea{font-size:16px}
-  #toast{bottom:calc(20px + env(safe-area-inset-bottom));max-width:90vw;text-align:center}
 }
 </style></head><body>
 <div class="top">
-  <div class="logo"><i>₹</i><div><b>Rate Sale</b><small>Lokmanni Traders</small></div></div>
-  <div class="sbox"><input id="q" placeholder="Product, remark ya notes search karo…" autofocus></div>
+  <div class="logo"><i>₹</i>Rate Sale</div>
   <span class="sp"></span>
   <span id="ss" class="pill" hidden></span>
-  <button id="sync">⟳ Sheet sync</button>
-  <button id="imp">Import</button>
-  <button id="exp">Export</button>
-  <button class="pri" id="add">+ Naya product</button>
 </div>
-<div id="bd"></div>
-<div class="wrap">
-<aside>
-  <div class="fhead"><b>Filters<span class="badge" id="fb" hidden></span></b><span style="display:flex;gap:6px"><button id="reset">Reset</button><button class="pri mobonly" id="fclose">Dikhao</button></span></div>
-  <div class="sec"><h3>Quick filter</h3><div class="qf" id="qf"></div></div>
-  <div class="sec"><h3>Price range</h3>
-    <p class="rl">Sale rate (₹)</p><div class="rg"><div><label>Min</label><input id="smin" type="number" min="0"></div><div><label>Max</label><input id="smax" type="number" min="0"></div></div>
-    <p class="rl">Purchase rate (₹)</p><div class="rg"><div><label>Min</label><input id="pmin" type="number" min="0"></div><div><label>Max</label><input id="pmax" type="number" min="0"></div></div>
-    <p class="rl">Margin %</p><div class="rg"><div><label>Min</label><input id="mmin" type="number"></div><div><label>Max</label><input id="mmax" type="number"></div></div>
+<div class="tabs"><button id="tp" class="on">Products</button><button id="tm">Manage</button></div>
+
+<!-- TAB 1: search + products -->
+<section class="view" id="vp">
+  <div class="sbox"><input id="q" type="search" placeholder="Product search karo…" autocomplete="off"></div>
+  <div class="tw">
+    <table><thead><tr><th>Product</th><th class="r">Purchase</th><th class="r">Old price</th><th class="r">Sale</th><th>GST</th></tr></thead><tbody id="body"></tbody></table>
+    <div class="empty" id="empty0" hidden><b>Abhi koi data nahi hai.</b><br>Neeche <b>Manage → Sheet sync</b> se apni Google Sheet jodiye.</div>
+    <div class="empty" id="none" hidden>Koi product nahi mila.</div>
   </div>
-  <div class="sec"><h3>Sirf wahi jisme ho</h3>
-    <label class="ck"><input type="checkbox" id="hrem"> Remark likha ho</label>
-    <label class="ck"><input type="checkbox" id="hold"> Old price ho</label>
-    <label class="ck"><input type="checkbox" id="hgst"> FOR GST ho</label>
-    <label class="ck"><input type="checkbox" id="hnot"> Notes ho</label>
+</section>
+
+<!-- TAB 2: manage -->
+<section class="view" id="vm" hidden>
+  <div class="sub" id="subnav">
+    <button data-s="edit" class="on">Rate badlo</button>
+    <button data-s="new">Naya product</button>
+    <button data-s="rem">Remarks <span id="rc"></span></button>
+    <button data-s="io">Import / Export</button>
+    <button data-s="sync">Sheet sync</button>
   </div>
-</aside>
-<div class="content">
-  <div class="tabs"><button id="tp" class="on">Products</button><button id="tr">Remarks <em id="rc"></em></button></div>
-  <div class="pv" id="pv">
-  <div class="cards">
-    <div class="card"><small>Dikh rahe products</small><b id="c1">0</b></div>
-    <div class="card"><small>Sale rate set</small><b id="c2">0</b></div>
-    <div class="card"><small>Median margin</small><b class="g" id="c3">—</b></div>
-    <div class="card"><small>Loss / zero margin</small><b class="r" id="c4">0</b></div>
+  <div class="panel" id="p_edit">
+    <div class="sbox"><input id="q2" type="search" placeholder="Jis product ka rate badalna hai use search karo…" autocomplete="off"></div>
+    <div id="elist"></div>
   </div>
-  <div class="bar">
-    <button id="fbtn">☰ Filters<span class="badge" id="fb2" hidden></span></button><span class="cnt" id="cnt"></span><span class="sp"></span>
-    <label for="sortsel">Sort by</label>
-    <select id="sortsel">
-      <option value="">Sheet ka order</option>
-      <option value="product:1">Product A → Z</option>
-      <option value="product:-1">Product Z → A</option>
-      <option value="purchase:1">Purchase: kam se zyada</option>
-      <option value="purchase:-1">Purchase: zyada se kam</option>
-      <option value="sale:1">Sale: kam se zyada</option>
-      <option value="sale:-1">Sale: zyada se kam</option>
-      <option value="mpct:-1">Margin %: zyada se kam</option>
-      <option value="mpct:1">Margin %: kam se zyada</option>
-      <option value="mamt:-1">Margin ₹: zyada se kam</option>
-      <option value="mamt:1">Margin ₹: kam se zyada</option>
-    </select>
-    <button id="dir" title="Order ulta karo">⇅</button>
+  <div class="panel" id="p_new" hidden>
+    <div class="box"><h3>Naya product jodo</h3><p class="hint">Naam, purchase aur sale rate daalkar save kijiye. Sync chalu hai to ye seedha Google Sheet ke Rate Sale tab me bhi jayega.</p>
+      <button class="pri" id="addbtn">+ Naya product add karo</button></div>
   </div>
-  <div class="tw"><table><thead><tr id="head"></tr></thead><tbody id="body"></tbody></table><div class="empty" id="empty0" hidden><b>Abhi koi data nahi hai.</b><br>Upar <b>⟳ Sheet sync</b> dabakar apni Google Sheet jodiye, data apne aap aa jayega.</div><div class="empty" id="empty" hidden>Is filter me koi product nahi mila.<br><button id="reset2" style="margin-top:10px">Filters hatao</button></div></div>
+  <div class="panel" id="p_rem" hidden>
+    <div class="sbox"><input id="q3" type="search" placeholder="Remarks me search karo…" autocomplete="off"></div>
+    <div id="rv"></div>
   </div>
-  <div class="rv" id="rv" hidden></div>
-</div>
-</div>
-<dialog id="dlg"><form method="dialog" id="f">
+  <div class="panel" id="p_io" hidden>
+    <div class="box"><h3>Import / Export</h3><p class="hint">Export se saare products ki CSV file banti hai (Excel me khulti hai). Import me wahi format ki CSV daalne par rates update hote hain aur naye products jud jaate hain.</p>
+      <div class="row2"><button class="pri" id="exp">⬇ Export (CSV)</button><button id="imp">⬆ Import (CSV)</button></div></div>
+  </div>
+  <div class="panel" id="p_sync" hidden>
+    <div class="box"><h3>Google Sheet sync</h3><p class="hint">Apps Script ka Web app link aur password daaliye. Sab apps ek hi Sheet ke "Rate Sale" tab se judi rehti hain.</p>
+      <label class="l">Web app link</label><input id="su" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" autocapitalize="off">
+      <label class="l">Password</label><input id="sk" type="password" autocomplete="off">
+      <div class="msg" id="sm"></div>
+      <div class="btns"><button class="del" id="sdis">Sync band karo</button><span class="sp"></span><button class="pri" id="sgo">Jodo</button></div></div>
+  </div>
+</section>
+
+<dialog id="dlg"><form class="f" method="dialog" id="f">
   <h2 id="dt">Product</h2>
   <label class="l">Product</label><input id="fp" required>
   <div class="g2"><div><label class="l">New Purchase</label><input id="fpu"></div><div><label class="l">Old price</label><input id="fo"></div>
   <div><label class="l">Sale</label><input id="fs"></div><div><label class="l">FOR GST</label><input id="fg"></div></div>
   <label class="l">Remark</label><textarea id="fr"></textarea>
-  <label class="l">Notes (extra calculation / side notes)</label><textarea id="fn"></textarea>
-  <div class="calc" id="calc"></div>
+  <label class="l">Notes (sheet ke side columns)</label><textarea id="fn"></textarea>
   <div class="btns"><button type="button" class="del" id="fd">Delete</button><span class="sp"></span><button type="button" id="fc">Cancel</button><button class="pri" id="fv">Save</button></div>
 </form></dialog>
-<dialog id="sdlg"><form method="dialog" id="sf">
-  <h2>Google Sheet sync</h2>
-  <label class="l">Web app link (Apps Script se mila)</label><input id="su" placeholder="https://script.google.com/macros/s/.../exec">
-  <label class="l">Password (script wala SECRET)</label><input id="sk" type="password">
-  <div class="calc" id="sm" style="font-weight:500">Link aur password daalke "Jodo" dabayein.</div>
-  <div class="btns"><button type="button" class="del" id="sdis">Sync band karo</button><span class="sp"></span><button type="button" id="sc">Cancel</button><button class="pri" id="sgo" type="button">Jodo</button></div>
-</form></dialog>
 <div id="toast"></div>
+
 <script>
-const ipcRenderer = (() => {
+/* ---------- platform layer: Windows (Electron) uses its own IPC, phone/web uses this ---------- */
+const webShim = (() => {
   const g = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
   const s = (k, v) => localStorage.setItem(k, JSON.stringify(v));
   const P = () => (window.Capacitor && window.Capacitor.Plugins) || {};
@@ -257,171 +193,152 @@ const ipcRenderer = (() => {
       case 'save-csv': {
         const name = 'Rate Sale.csv', pl = P();
         if (pl.Filesystem && pl.Share) {
-          try { const w = await pl.Filesystem.writeFile({ path: name, data: '\uFEFF' + a, directory: 'CACHE', encoding: 'utf8' }); await pl.Share.share({ title: 'Rate Sale', url: w.uri }); return name; }
+          try { const w = await pl.Filesystem.writeFile({ path: name, data: '﻿' + a, directory: 'CACHE', encoding: 'utf8' }); await pl.Share.share({ title: 'Rate Sale', url: w.uri }); return name; }
           catch (e) { if (/cancel/i.test(String(e && e.message || e))) return false; }
         }
-        try { const f = new File(['\uFEFF' + a], name, { type: 'text/csv' }); if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: 'Rate Sale' }); return name; } }
+        try { const f = new File(['﻿' + a], name, { type: 'text/csv' }); if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: 'Rate Sale' }); return name; } }
         catch (e) { if (e && e.name === 'AbortError') return false; }
-        const u = URL.createObjectURL(new Blob(['\uFEFF' + a], { type: 'text/csv' })); const el = document.createElement('a');
+        const u = URL.createObjectURL(new Blob(['﻿' + a], { type: 'text/csv' })); const el = document.createElement('a');
         el.href = u; el.download = name; document.body.appendChild(el); el.click(); el.remove(); return name; }
       case 'open-csv':
         return new Promise(res => { const i = document.createElement('input'); i.type = 'file'; i.accept = '.csv,text/csv,text/plain';
-          i.onchange = () => { const f = i.files[0]; if (!f) return res(null); const fr = new FileReader(); fr.onload = () => res(String(fr.result).replace(/^\uFEFF/, '')); fr.readAsText(f); }; i.click(); });
+          i.onchange = () => { const f = i.files[0]; if (!f) return res(null); const fr = new FileReader(); fr.onload = () => res(String(fr.result).replace(/^﻿/, '')); fr.readAsText(f); }; i.click(); });
     } } };
 })();
-let view = 'p', syncCfg = null, busy = false, rows = [], filter = 'all', sortKey = null, sortDir = 1, editId = null, timer;
+const ipcRenderer = (() => { try { if (typeof require === 'function') return require('electron').ipcRenderer; } catch (e) {} return webShim; })();
+
+/* ---------- app ---------- */
+let rows = [], view = 'p', sub = 'edit', syncCfg = null, busy = false, editId = null, timer;
 const $ = id => document.getElementById(id);
-const parseV = v => { if (v === '' || v == null) return null; const t = String(v).replace(/\(.*?\)/g,' ').replace(/[₹,]/g,'').trim(); const m = t.match(/^(\d+(?:\.\d+)?)(?=$|\s|\/)\s*(?:\/\s*([a-z]+))?/i); if (!m) return null; return { n: parseFloat(m[1]), u: (m[2]||'').toLowerCase() }; };
-const num = v => { const p = parseV(v); return p ? p.n : null; };
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function margin(r){ const p=parseV(r.purchase), s=parseV(r.sale); if(!p||!s||p.n===0||p.u!==s.u) return null; return {amt:s.n-p.n, pct:(s.n-p.n)/p.n*100}; }
-const cols = [['product','Product'],['purchase','New Purchase','r'],['old','Old price','r'],['sale','Sale','r'],['mamt','Margin ₹','r'],['mpct','Margin %','r'],['gst','FOR GST']];
-$('head').innerHTML = cols.map(c=>`<th class="${c[2]||''}" data-k="${c[0]}">${c[1]}<span></span></th>`).join('');
-$('head').onclick = e => { const th=e.target.closest('th'); if(!th) return; const k=th.dataset.k; if(sortKey===k) sortDir=-sortDir; else {sortKey=k; sortDir=1;} render(); };
-$('sortsel').onchange=()=>{ const v=$('sortsel').value; if(!v){sortKey=null;sortDir=1;} else {const [k,d]=v.split(':');sortKey=k;sortDir=+d;} render(); };
-$('dir').onclick=()=>{ if(!sortKey){sortKey='product';sortDir=1;} else sortDir=-sortDir; render(); };
-$('reset').onclick=$('reset2').onclick=resetFilters;
-['smin','smax','pmin','pmax','mmin','mmax'].forEach(i=>$(i).oninput=render);['hrem','hold','hgst','hnot'].forEach(i=>$(i).onchange=render);
-const quick = [['all','Sab products'],['sale','Sale rate hai'],['nosale','Sale rate nahi'],['nopur','Purchase nahi'],['high','Margin 30% se zyada'],['mid','Margin 10–30%'],['low','Margin 10% se kam'],['neg','Loss / zero margin']];
-const qtest = {all:()=>true,sale:r=>num(r.sale)!=null,nosale:r=>num(r.sale)==null,nopur:r=>!r.purchase,
-  high:(r,m)=>m&&m.pct>30,mid:(r,m)=>m&&m.pct>=10&&m.pct<=30,low:(r,m)=>m&&m.pct>0&&m.pct<10,neg:(r,m)=>m&&m.pct<=0};
-const rng = id => { const v=$(id).value; return v===''?null:Number(v); };
-function activeCount(){ let n=filter!=='all'?1:0; ['smin','smax','pmin','pmax','mmin','mmax'].forEach(i=>{if($(i).value!=='')n++}); ['hrem','hold','hgst','hnot'].forEach(i=>{if($(i).checked)n++}); return n; }
-function drawQuick(){ $('qf').innerHTML=''; quick.forEach(c=>{ const n=rows.filter(r=>qtest[c[0]](r,margin(r))).length; const b=document.createElement('button'); b.className=filter===c[0]?'on':''; b.innerHTML=`<span>${c[1]}</span><em>${n}</em>`; b.onclick=()=>{filter=c[0];render()}; $('qf').appendChild(b); }); }
-function resetFilters(){ filter='all'; ['smin','smax','pmin','pmax','mmin','mmax'].forEach(i=>$(i).value=''); ['hrem','hold','hgst','hnot'].forEach(i=>$(i).checked=false); render(); }
-function visible(){
-  const q=$('q').value.trim().toLowerCase();
-  const smin=rng('smin'),smax=rng('smax'),pmin=rng('pmin'),pmax=rng('pmax'),mmin=rng('mmin'),mmax=rng('mmax');
-  let a=rows.filter(r=>{
-    if(q && !(r.product+' '+r.remark+' '+r.notes).toLowerCase().includes(q)) return false;
-    const m=margin(r);
-    if(!qtest[filter](r,m)) return false;
-    const s=num(r.sale),p=num(r.purchase);
-    if(smin!=null&&(s==null||s<smin)) return false; if(smax!=null&&(s==null||s>smax)) return false;
-    if(pmin!=null&&(p==null||p<pmin)) return false; if(pmax!=null&&(p==null||p>pmax)) return false;
-    if(mmin!=null&&(!m||m.pct<mmin)) return false; if(mmax!=null&&(!m||m.pct>mmax)) return false;
-    if($('hrem').checked&&!r.remark) return false; if($('hold').checked&&!r.old) return false;
-    if($('hgst').checked&&!r.gst) return false; if($('hnot').checked&&!r.notes) return false;
-    return true;});
-  if(sortKey){ const val=r=>{const m=margin(r);switch(sortKey){case 'mamt':return m?m.amt:null;case 'mpct':return m?m.pct:null;case 'product':return r.product.toLowerCase();case 'remark':case 'gst':return String(r[sortKey]).toLowerCase();default:return num(r[sortKey]);}};
-    a=[...a].sort((x,y)=>{const u=val(x),v=val(y); if(u==null&&v==null)return 0; if(u==null)return 1; if(v==null)return -1; return (u<v?-1:u>v?1:0)*sortDir;}); }
-  return a;
+const cell = v => v === '' || v == null ? '<span class="na">—</span>' : esc(v);
+const match = (text, q) => { const t = q.trim().toLowerCase().split(/\s+/).filter(Boolean); if (!t.length) return true; const h = text.toLowerCase(); return t.every(x => h.includes(x)); };
+function toast(t) { const e = $('toast'); e.textContent = t; e.classList.add('on'); setTimeout(() => e.classList.remove('on'), 2200); }
+function persist() { clearTimeout(timer); timer = setTimeout(() => ipcRenderer.invoke('save', rows), 150); }
+function setStatus(t, c) { $('ss').textContent = t; $('ss').className = 'pill ' + (c || ''); $('ss').hidden = !t; }
+const api = (p, o) => ipcRenderer.invoke('api', p, o);
+const toRows = list => list.map(r => ({ id: r.row, row: r.row, product: r.product, purchase: r.purchase, old: r.old, sale: r.sale, gst: r.gst, remark: r.remark, notes: r.notes }));
+
+/* tab 1: products */
+function renderProducts() {
+  const a = rows.filter(r => match(r.product, $('q').value));
+  $('body').innerHTML = a.map(r => `<tr><td class="p">${esc(r.product)}</td><td class="r" data-l="Purchase">${cell(r.purchase)}</td><td class="r" data-l="Old price">${cell(r.old)}</td><td class="r" data-l="Sale"><b>${cell(r.sale)}</b></td><td class="${r.gst ? '' : 'ng'}" data-l="GST">${cell(r.gst)}</td></tr>`).join('');
+  $('none').hidden = a.length > 0 || !rows.length; $('empty0').hidden = !!rows.length;
+  $('q').placeholder = rows.length ? `${rows.length} products me search karo…` : 'Product search karo…';
 }
-function cell(v){ return v===''||v==null?'<span class="na">—</span>':esc(v); }
-function renderRemarks(){
-  const q=$('q').value.trim().toLowerCase();
-  const list=[...rows].sort((a,b)=>(a.row??a.id)-(b.row??b.id)).filter(r=>r.remark||r.notes);
-  $('rc').textContent=list.length;
-  const f=list.filter(r=>!q||(r.product+' '+r.remark+' '+r.notes).toLowerCase().includes(q));
-  const groups=[]; let prev=null;
-  f.forEach(r=>{ const rn=r.row??r.id; if(!prev||rn-prev>1) groups.push([]); groups[groups.length-1].push(r); prev=rn; });
-  $('rv').innerHTML=(f.length?'<p class="rhint">Jo remarks aapas me juda hain wo ek card me ek saath dikhte hain. Kisi bhi line par click karke edit kar sakte hain.</p>':'')+
-   (groups.map(g=>{ const a=g[0].row??g[0].id, b=g[g.length-1].row??g[g.length-1].id;
-    return `<div class="grp"><div class="gh"><span>${g.length>1?`ROW ${a} – ${b}`:`ROW ${a}`}</span><span>${g.length} remark${g.length>1?'s':''}</span></div>`+
-     g.map(r=>`<div class="rrow" data-id="${r.id}"><div class="rp">${esc(r.product)}</div><div><div class="rt">${esc(r.remark)||'<span class="na">—</span>'}</div>${(r.notes?r.notes.split(' | '):[]).map(x=>`<span class="chipx">${esc(x)}</span>`).join('')}</div></div>`).join('')+'</div>'; }).join('')||'<div class="empty">Koi remark nahi mila.</div>');
+/* tab 2 panels */
+function renderEditList() {
+  const a = rows.filter(r => match(r.product, $('q2').value)), sh = a.slice(0, 50);
+  $('elist').innerHTML = sh.map(r => `<button class="it" data-id="${r.id}"><span class="in">${esc(r.product)}</span><span class="iv">Purchase <b>${esc(r.purchase) || '—'}</b> · Old <b>${esc(r.old) || '—'}</b> · Sale <b>${esc(r.sale) || '—'}</b></span></button>`).join('')
+    + (a.length > 50 ? `<p class="hint">Pehle 50 dikh rahe hain (${a.length} mile). Search se chhota kijiye.</p>` : '')
+    || '<p class="hint">Koi product nahi mila.</p>';
 }
-function setView(v){ view=v; $('tp').classList.toggle('on',v==='p'); $('tr').classList.toggle('on',v==='r'); $('pv').hidden=v!=='p'; $('rv').hidden=v!=='r'; document.body.classList.toggle('rview',v==='r'); render(); }
-$('fbtn').onclick=()=>document.body.classList.add('fopen'); $('fclose').onclick=$('bd').onclick=()=>document.body.classList.remove('fopen');
-document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&!$('dlg').open&&!$('sdlg').open) refresh(true); });
-$('tp').onclick=()=>setView('p'); $('tr').onclick=()=>setView('r');
-$('rv').onclick=e=>{const r=e.target.closest('.rrow');if(r)openEdit(+r.dataset.id)};
-function render(){
-  $('rc').textContent=rows.filter(r=>r.remark||r.notes).length;
-  if(view==='r'){ renderRemarks(); return; }
-  drawQuick();
-  const a=visible();
-  $('body').innerHTML=a.map(r=>{const m=margin(r);
-    const mc=m?(m.pct<=0?'b':m.pct<10?'w':'g'):'';
-    return `<tr data-id="${r.id}"><td class="p">${esc(r.product)}${(r.remark||r.notes)?'<span class="rk" title="Remark Remarks tab me hai">📝</span>':''}</td>
-    <td class="r" data-l="Purchase">${cell(r.purchase)}</td><td class="r" data-l="Old price">${cell(r.old)}</td><td class="r" data-l="Sale"><b>${cell(r.sale)}</b></td>
-    <td class="r" data-l="Margin ₹">${m?`<span class="m ${mc}">${m.amt.toFixed(2).replace(/\.00$/,'')}</span>`:'<span class="na">—</span>'}</td>
-    <td class="r" data-l="Margin %">${m?`<span class="m ${mc}">${m.pct.toFixed(1)}%</span>`:'<span class="na">—</span>'}</td>
-    <td data-l="GST">${cell(r.gst)}</td></tr>`}).join('');
-  $('empty').hidden=a.length>0||!rows.length; $('empty0').hidden=!!rows.length;
-  document.querySelectorAll('#head th').forEach(th=>{ const on=th.dataset.k===sortKey; th.classList.toggle('on',on); th.querySelector('span').textContent=on?(sortDir>0?' ▲':' ▼'):''; });
-  const sv=sortKey?sortKey+':'+sortDir:''; $('sortsel').value=[...$('sortsel').options].some(o=>o.value===sv)?sv:'';
-  const ms=a.map(margin).filter(Boolean), withSale=a.filter(r=>num(r.sale)!=null).length;
-  $('c1').textContent=a.length; $('c2').textContent=withSale;
-  const sp=ms.map(x=>x.pct).sort((x,y)=>x-y), md=sp.length?(sp.length%2?sp[(sp.length-1)/2]:(sp[sp.length/2-1]+sp[sp.length/2])/2):null; $('c3').textContent=md==null?'—':md.toFixed(1)+'%';
-  $('c4').textContent=ms.filter(x=>x.pct<=0).length;
-  $('cnt').textContent=`${rows.length} me se ${a.length} dikh rahe`;
-  const n=activeCount(); $('fb').hidden=!n; $('fb').textContent=n; $('fb2').hidden=!n; $('fb2').textContent=n;
+function renderRemarks() {
+  const list = [...rows].sort((a, b) => (a.row ?? a.id) - (b.row ?? b.id)).filter(r => r.remark || r.notes);
+  $('rc').textContent = list.length ? `(${list.length})` : '';
+  const f = list.filter(r => match(r.product + ' ' + r.remark + ' ' + r.notes, $('q3').value));
+  const groups = []; let prev = null;
+  f.forEach(r => { const rn = r.row ?? r.id; if (prev == null || rn - prev > 1) groups.push([]); groups[groups.length - 1].push(r); prev = rn; });
+  $('rv').innerHTML = groups.map(g => { const a = g[0].row ?? g[0].id, b = g[g.length - 1].row ?? g[g.length - 1].id;
+    return `<div class="grp"><div class="gh"><span>${g.length > 1 ? `ROW ${a} – ${b}` : `ROW ${a}`}</span><span>${g.length} remark${g.length > 1 ? 's' : ''}</span></div>` +
+      g.map(r => `<div class="rrow" data-id="${r.id}"><div class="rp">${esc(r.product)}</div><div><div class="rt">${esc(r.remark) || '<span class="na">—</span>'}</div>${(r.notes ? r.notes.split(' | ') : []).map(x => `<span class="chipx">${esc(x)}</span>`).join('')}</div></div>`).join('') + '</div>'; }).join('')
+    || '<div class="empty">Koi remark nahi mila.</div>';
 }
-function persist(){ clearTimeout(timer); timer=setTimeout(()=>ipcRenderer.invoke('save',rows),150); }
-function setStatus(t,c){ $('ss').textContent=t; $('ss').className='pill '+(c||''); $('ss').hidden=!t; }
-const api = (p,o)=>ipcRenderer.invoke('api',p,o);
-const toRows = list => list.map(r=>({id:r.row,row:r.row,product:r.product,purchase:r.purchase,old:r.old,sale:r.sale,gst:r.gst,remark:r.remark,notes:r.notes}));
-async function refresh(quiet){
-  if(!syncCfg||busy) return; busy=true; setStatus('Sheet se le raha hoon…');
-  const res=await api({action:'list'}); busy=false;
-  if(res.error){ setStatus('● Offline: '+res.error,'bad'); if(!quiet) toast(res.error); return false; }
-  rows=toRows(res.rows); persist(); render();
-  setStatus('● Sheet se juda • '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}),'ok'); return true;
+function drawSync() {
+  $('su').value = syncCfg ? syncCfg.url : ''; $('sk').value = syncCfg ? syncCfg.key : '';
+  $('sm').textContent = syncCfg ? 'Google Sheet se juda hua hai.' : 'Abhi juda nahi hai. Link aur password daalkar "Jodo" dabayein.';
+  $('sdis').hidden = !syncCfg;
 }
-setInterval(()=>{ if(!$('dlg').open&&!$('sdlg').open) refresh(true); }, 60000);
-window.addEventListener('focus',()=>{ if(!$('dlg').open&&!$('sdlg').open) refresh(true); });
-function toast(t){ const e=$('toast'); e.textContent=t; e.classList.add('on'); setTimeout(()=>e.classList.remove('on'),2200); }
-function calc(){ const m=margin({purchase:$('fpu').value,sale:$('fs').value}); $('calc').textContent=m?`Margin: ₹${m.amt.toFixed(2)}  (${m.pct.toFixed(1)}%)`:'Margin tab dikhega jab Purchase aur Sale dono number hon'; }
-['fpu','fs'].forEach(i=>$(i).oninput=calc);
-function openEdit(id){
-  editId=id; const r=id?rows.find(x=>x.id===id):{product:'',purchase:'',old:'',sale:'',gst:'',remark:'',notes:''};
-  $('dt').textContent=id?'Product edit':'Naya product';
-  $('fp').value=r.product;$('fpu').value=r.purchase;$('fo').value=r.old;$('fs').value=r.sale;$('fg').value=r.gst;$('fr').value=r.remark;$('fn').value=r.notes;
-  $('fd').style.display=id?'':'none'; $('fn').readOnly=!!syncCfg; calc(); $('dlg').showModal();
+function render() {
+  $('rc').textContent = (n => n ? `(${n})` : '')(rows.filter(r => r.remark || r.notes).length);
+  if (view === 'p') renderProducts();
+  else { if (sub === 'edit') renderEditList(); else if (sub === 'rem') renderRemarks(); }
 }
-$('body').onclick=e=>{const tr=e.target.closest('tr');if(tr)openEdit(+tr.dataset.id)};
-$('add').onclick=()=>openEdit(null);
-$('fc').onclick=()=>$('dlg').close();
-$('f').onsubmit=async e=>{
-  const d={product:$('fp').value.trim(),purchase:$('fpu').value.trim(),old:$('fo').value.trim(),sale:$('fs').value.trim(),gst:$('fg').value.trim(),remark:$('fr').value.trim(),notes:$('fn').value.trim()};
-  if(!d.product) return;
-  if(syncCfg){
-    e.preventDefault(); $('fv').disabled=true; $('fv').textContent='Save ho raha…';
-    const vals=[d.product,d.purchase,d.old,d.sale,d.gst,d.remark];
-    const cur=editId?rows.find(x=>x.id===editId):null;
-    const res=editId?await api({action:'update',row:editId,expect:cur.product,values:vals}):await api({action:'append',values:vals});
-    $('fv').disabled=false; $('fv').textContent='Save';
-    if(res.error){ alert(res.error); if(/badal/.test(res.error)){ $('dlg').close(); refresh(); } return; }
+function setView(v) { view = v; $('tp').classList.toggle('on', v === 'p'); $('tm').classList.toggle('on', v === 'm'); $('vp').hidden = v !== 'p'; $('vm').hidden = v !== 'm'; render(); }
+function setSub(s) { sub = s; document.querySelectorAll('#subnav button').forEach(b => b.classList.toggle('on', b.dataset.s === s));
+  ['edit', 'new', 'rem', 'io', 'sync'].forEach(k => $('p_' + k).hidden = k !== s); if (s === 'sync') drawSync(); render(); }
+$('tp').onclick = () => setView('p'); $('tm').onclick = () => setView('m');
+$('subnav').onclick = e => { const b = e.target.closest('button'); if (b) setSub(b.dataset.s); };
+['q', 'q2', 'q3'].forEach(i => $(i).oninput = render);
+
+/* sync */
+async function refresh(quiet) {
+  if (!syncCfg || busy) return; busy = true; setStatus('Sheet se le raha hoon…');
+  const res = await api({ action: 'list' }); busy = false;
+  if (res.error) { setStatus('● Offline', 'bad'); if (!quiet) toast(res.error); return false; }
+  rows = toRows(res.rows); persist(); render();
+  setStatus('● Sheet se juda • ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }), 'ok'); return true;
+}
+setInterval(() => { if (!$('dlg').open) refresh(true); }, 60000);
+window.addEventListener('focus', () => { if (!$('dlg').open) refresh(true); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('dlg').open) refresh(true); });
+$('sgo').onclick = async () => {
+  const c = { url: $('su').value.trim(), key: $('sk').value };
+  if (!c.url || !c.key) { $('sm').textContent = 'Link aur password dono chahiye.'; return; }
+  $('sm').textContent = 'Check kar raha hoon…'; const res = await api({ action: 'list' }, c);
+  if (res.error) { $('sm').textContent = 'Nahi juda: ' + res.error; return; }
+  if (!syncCfg && rows.length && !confirm(`Sheet se ${res.rows.length} products aayenge aur app ka abhi ka local data replace hoga. Aage badhein?`)) return;
+  await ipcRenderer.invoke('cfg-set', c); syncCfg = c; rows = toRows(res.rows); persist(); render();
+  setStatus('● Sheet se juda', 'ok'); drawSync(); toast(res.rows.length + ' products sheet se aaye');
+};
+$('sdis').onclick = async () => { if (!confirm('Sync band karein? App me abhi ka data local copy ban jayega.')) return;
+  await ipcRenderer.invoke('cfg-set', null); syncCfg = null; setStatus(''); drawSync(); toast('Sync band'); };
+
+/* edit / add dialog */
+function openEdit(id) {
+  editId = id; const r = id ? rows.find(x => x.id === id) : { product: '', purchase: '', old: '', sale: '', gst: '', remark: '', notes: '' };
+  $('dt').textContent = id ? 'Rate badlo' : 'Naya product';
+  $('fp').value = r.product; $('fpu').value = r.purchase; $('fo').value = r.old; $('fs').value = r.sale; $('fg').value = r.gst; $('fr').value = r.remark; $('fn').value = r.notes;
+  $('fd').style.display = id ? '' : 'none'; $('fn').readOnly = !!syncCfg; $('dlg').showModal();
+}
+$('elist').onclick = e => { const b = e.target.closest('.it'); if (b) openEdit(+b.dataset.id); };
+$('rv').onclick = e => { const r = e.target.closest('.rrow'); if (r) openEdit(+r.dataset.id); };
+$('addbtn').onclick = () => openEdit(null);
+$('fc').onclick = () => $('dlg').close();
+$('f').onsubmit = async e => {
+  const d = { product: $('fp').value.trim(), purchase: $('fpu').value.trim(), old: $('fo').value.trim(), sale: $('fs').value.trim(), gst: $('fg').value.trim(), remark: $('fr').value.trim(), notes: $('fn').value.trim() };
+  if (!d.product) return;
+  if (syncCfg) {
+    e.preventDefault(); $('fv').disabled = true; $('fv').textContent = 'Save ho raha…';
+    const vals = [d.product, d.purchase, d.old, d.sale, d.gst, d.remark];
+    const cur = editId ? rows.find(x => x.id === editId) : null;
+    const res = editId ? await api({ action: 'update', row: editId, expect: cur.product, values: vals }) : await api({ action: 'append', values: vals });
+    $('fv').disabled = false; $('fv').textContent = 'Save';
+    if (res.error) { alert(res.error); if (/badal/.test(res.error)) { $('dlg').close(); refresh(); } return; }
     $('dlg').close(); await refresh(true); toast('Sheet me save ho gaya'); return;
   }
-  if(editId){ Object.assign(rows.find(x=>x.id===editId),d); } else { rows.unshift({id:Math.max(0,...rows.map(r=>r.id))+1,...d}); }
+  if (editId) Object.assign(rows.find(x => x.id === editId), d); else rows.unshift({ id: Math.max(0, ...rows.map(r => r.id)) + 1, ...d });
   persist(); render(); toast('Save ho gaya');
 };
-$('fd').onclick=async()=>{ const r=rows.find(x=>x.id===editId); if(!r||!confirm(`"${r.product}" delete karna hai?`+(syncCfg?'\n(Google Sheet se bhi row hat jayegi)':''))) return;
-  if(syncCfg){ const res=await api({action:'delete',row:r.id,expect:r.product}); if(res.error){alert(res.error);$('dlg').close();refresh();return;} $('dlg').close(); await refresh(true); toast('Delete ho gaya'); return; }
-  rows=rows.filter(x=>x.id!==editId);persist();$('dlg').close();render();toast('Delete ho gaya'); };
-$('q').oninput=render;
-const csvCell=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
-$('exp').onclick=async()=>{
-  const head=['Product','New Purchase','Old price','Sale','Margin','Margin %','FOR GST','REMARK','Notes'];
-  const lines=[head.join(',')].concat(visible().map(r=>{const m=margin(r);return [r.product,r.purchase,r.old,r.sale,m?m.amt.toFixed(2):'',m?m.pct.toFixed(1):'',r.gst,r.remark,r.notes].map(csvCell).join(',')}));
-  const p=await ipcRenderer.invoke('save-csv',lines.join('\r\n')); if(p) toast('Export ho gaya');
+$('fd').onclick = async () => { const r = rows.find(x => x.id === editId); if (!r || !confirm(`"${r.product}" delete karna hai?` + (syncCfg ? '\n(Google Sheet se bhi row hat jayegi)' : ''))) return;
+  if (syncCfg) { const res = await api({ action: 'delete', row: r.id, expect: r.product }); if (res.error) { alert(res.error); $('dlg').close(); refresh(); return; } $('dlg').close(); await refresh(true); toast('Delete ho gaya'); return; }
+  rows = rows.filter(x => x.id !== editId); persist(); $('dlg').close(); render(); toast('Delete ho gaya'); };
+
+/* import / export */
+const csvCell = v => { v = String(v ?? ''); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+$('exp').onclick = async () => {
+  const lines = [['Product', 'New Purchase', 'Old price', 'Sale', 'FOR GST', 'REMARK', 'Notes'].join(',')].concat(rows.map(r => [r.product, r.purchase, r.old, r.sale, r.gst, r.remark, r.notes].map(csvCell).join(',')));
+  const p = await ipcRenderer.invoke('save-csv', lines.join('\r\n')); if (p) toast('Export ho gaya');
 };
-function parseCSV(t){const out=[];let row=[],cur='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){cur+='"';i++}else q=false}else cur+=c}else if(c=='"')q=true;else if(c==','){row.push(cur);cur=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;row.push(cur);out.push(row);row=[];cur=''}else cur+=c}if(cur||row.length){row.push(cur);out.push(row)}return out.filter(r=>r.some(x=>x.trim()))}
-$('imp').onclick=async()=>{
-  if(syncCfg){ alert('Sheet sync chalu hai. Bulk data seedha Google Sheet me paste karein, app apne aap utha lega.'); return; }
-  const t=await ipcRenderer.invoke('open-csv'); if(!t) return;
-  const data=parseCSV(t); const h=data[0].map(x=>x.trim().toLowerCase()); const ix=n=>h.findIndex(x=>x.startsWith(n));
-  const I={product:ix('product'),purchase:ix('new purchase'),old:ix('old'),sale:ix('sale'),gst:ix('for gst'),remark:ix('remark'),notes:ix('notes')};
-  if(I.product<0){alert('CSV me "Product" column nahi mila');return}
-  let add=0,upd=0;
-  data.slice(1).forEach(r=>{const g=k=>I[k]>=0?(r[I[k]]||'').trim():null;const name=g('product');if(!name)return;
-    const ex=rows.find(x=>x.product.toLowerCase()===name.toLowerCase());
-    const d={};['purchase','old','sale','gst','remark','notes'].forEach(k=>{const v=g(k);if(v!==null)d[k]=v});
-    if(ex){Object.assign(ex,d);upd++}else{rows.push({id:Math.max(0,...rows.map(r=>r.id))+1,product:name,purchase:'',old:'',sale:'',gst:'',remark:'',notes:'',...d});add++}});
-  persist();render();toast(`${add} naye, ${upd} update`);
+function parseCSV(t) { const out = []; let row = [], cur = '', q = false; for (let i = 0; i < t.length; i++) { const c = t[i]; if (q) { if (c == '"') { if (t[i + 1] == '"') { cur += '"'; i++; } else q = false; } else cur += c; } else if (c == '"') q = true; else if (c == ',') { row.push(cur); cur = ''; } else if (c == '\n' || c == '\r') { if (c == '\r' && t[i + 1] == '\n') i++; row.push(cur); out.push(row); row = []; cur = ''; } else cur += c; } if (cur || row.length) { row.push(cur); out.push(row); } return out.filter(r => r.some(x => x.trim())); }
+$('imp').onclick = async () => {
+  if (syncCfg) { alert('Sheet sync chalu hai. Bulk data seedha Google Sheet me paste karein, app apne aap utha lega.'); return; }
+  const t = await ipcRenderer.invoke('open-csv'); if (!t) return;
+  const data = parseCSV(t); const h = data[0].map(x => x.trim().toLowerCase()); const ix = n => h.findIndex(x => x.startsWith(n));
+  const I = { product: ix('product'), purchase: ix('new purchase'), old: ix('old'), sale: ix('sale'), gst: ix('for gst'), remark: ix('remark'), notes: ix('notes') };
+  if (I.product < 0) { alert('CSV me "Product" column nahi mila'); return; }
+  let add = 0, upd = 0;
+  data.slice(1).forEach(r => { const g = k => I[k] >= 0 ? (r[I[k]] || '').trim() : null; const name = g('product'); if (!name) return;
+    const ex = rows.find(x => x.product.toLowerCase() === name.toLowerCase());
+    const d = {}; ['purchase', 'old', 'sale', 'gst', 'remark', 'notes'].forEach(k => { const v = g(k); if (v !== null) d[k] = v; });
+    if (ex) { Object.assign(ex, d); upd++; } else { rows.push({ id: Math.max(0, ...rows.map(r => r.id)) + 1, product: name, purchase: '', old: '', sale: '', gst: '', remark: '', notes: '', ...d }); add++; } });
+  persist(); render(); toast(`${add} naye, ${upd} update`);
 };
-$('sync').onclick=()=>{ $('su').value=syncCfg?syncCfg.url:''; $('sk').value=syncCfg?syncCfg.key:''; $('sm').textContent=syncCfg?'Abhi juda hua hai.':'Link aur password daalke "Jodo" dabayein.'; $('sdis').style.display=syncCfg?'':'none'; $('sdlg').showModal(); };
-$('sc').onclick=()=>$('sdlg').close();
-$('sgo').onclick=async()=>{
-  const c={url:$('su').value.trim(),key:$('sk').value}; if(!c.url||!c.key){ $('sm').textContent='Link aur password dono chahiye.'; return; }
-  $('sm').textContent='Check kar raha hoon…'; const res=await api({action:'list'},c);
-  if(res.error){ $('sm').textContent='Nahi juda: '+res.error; return; }
-  if(!syncCfg && rows.length && !confirm(`Sheet se ${res.rows.length} products aayenge aur app ka abhi ka local data replace hoga. Aage badhein?`)) return;
-  await ipcRenderer.invoke('cfg-set',c); syncCfg=c; rows=toRows(res.rows); persist(); render();
-  setStatus('● Sheet se juda','ok'); $('sdlg').close(); toast(res.rows.length+' products sheet se aaye');
-};
-$('sdis').onclick=async()=>{ if(!confirm('Sync band karein? App me abhi ka data local copy ban jayega.')) return; await ipcRenderer.invoke('cfg-set',null); syncCfg=null; setStatus(''); $('sdlg').close(); toast('Sync band'); };
-(async()=>{ rows=await ipcRenderer.invoke('load'); render(); const c=await ipcRenderer.invoke('cfg-get'); if(c&&c.url){ syncCfg=c; setStatus('Sheet se le raha hoon…'); refresh(true); } })();
-if('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+/* start */
+(async () => {
+  rows = await ipcRenderer.invoke('load'); render();
+  const c = await ipcRenderer.invoke('cfg-get'); if (c && c.url) { syncCfg = c; setStatus('Sheet se le raha hoon…'); refresh(true); }
+})();
+if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script></body></html>
